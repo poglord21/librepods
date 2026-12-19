@@ -12,7 +12,10 @@ sealed interface Screen: NavKey {
     data object Onboarding: Screen {
         override val showTopBar: Boolean = false
     }
-
+@Serializable
+data object FindMy: Screen {
+    override val showTopBar: Boolean = false
+}
     @Serializable
     data object AirPodsSettings: Screen
 
