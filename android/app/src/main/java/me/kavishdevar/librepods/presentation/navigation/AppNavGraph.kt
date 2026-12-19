@@ -18,6 +18,7 @@ import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import me.kavishdevar.librepods.bluetooth.AACPManager
 import me.kavishdevar.librepods.data.updates.updates
 import me.kavishdevar.librepods.presentation.screens.AccessibilitySettingsScreen
+import me.kavishdevar.librepods.presentation.screens.FindMyScreen
 import me.kavishdevar.librepods.presentation.screens.AdaptiveStrengthScreen
 import me.kavishdevar.librepods.presentation.screens.AirPodsSettingsRoute
 import me.kavishdevar.librepods.presentation.screens.AppSettingsScreen
@@ -83,13 +84,23 @@ fun AppNavGraph(
                                 if (showReleaseNotes) navigate(Screen.ReleaseNotes) else navigate(Screen.AirPodsSettings)
                                 backStack.remove(screen)
                             }
-                        }
+                        }Screen.FindMy ->
+    NavEntry(screen) {
+        FindMyScreen(
+            onBack = {
+                if (backStack.size > 1) {
+                    backStack.removeAt(backStack.lastIndex)
+                }
+            }
+        )
+    }
                     Screen.AirPodsSettings ->
                         NavEntry(screen) {
                             if (!airPodsViewModel.isReady) LoadingScreen()
                             AirPodsSettingsRoute(
                                 viewModel = airPodsViewModel,
                                 navigateToRename = { navigate(Screen.Rename) },
+                                navigateToFindMy = { navigate(Screen.FindMy) },
                                 navigateToHearingProtection = { navigate(Screen.HearingProtection) },
                                 navigateToHearingAid = { navigate(Screen.HearingAid) },
                                 navigateToLeftLongPress = {
