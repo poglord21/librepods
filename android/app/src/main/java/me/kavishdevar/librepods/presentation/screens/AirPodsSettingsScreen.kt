@@ -132,6 +132,7 @@ import kotlin.time.Duration.Companion.seconds
 fun AirPodsSettingsRoute(
     viewModel: AirPodsViewModel,
     navigateToRename: () -> Unit,
+    navigateToFindMy: () -> Unit,
     navigateToHearingProtection: () -> Unit,
     navigateToHearingAid: () -> Unit,
     navigateToLeftLongPress: () -> Unit,
@@ -178,6 +179,7 @@ fun AirPodsSettingsRoute(
 
             navigateToRename = navigateToRename,
             navigateToHearingProtection = navigateToHearingProtection,
+            navigateToFindMy = navigateToFindMy,
             navigateToHearingAid = navigateToHearingAid,
             navigateToLeftLongPress = navigateToLeftLongPress,
             navigateToRightLongPress = navigateToRightLongPress,
@@ -219,6 +221,7 @@ fun AirPodsSettingsScreen(
         disconnect: () -> Unit,
 
         navigateToRename: () -> Unit,
+    navigateToFindMy: () -> Unit,
         navigateToHearingProtection: () -> Unit,
         navigateToHearingAid: () -> Unit,
         navigateToLeftLongPress: () -> Unit,
@@ -326,7 +329,16 @@ fun AirPodsSettingsScreen(
                     onClick = navigateToRename,
                 )
             }
-
+item(key = "spacer_find_my") {
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+            item(key = "find_my") {
+                StyledListItem(
+                    name = "Find My",
+                    description = "Radar, sound & last seen",
+                    onClick = navigateToFindMy,
+                )
+            }
             val hasHearingAidCapability =
                 state.instance?.model?.capabilities?.contains(Capability.HEARING_AID) == true
             val hasPPECapability =
@@ -942,7 +954,19 @@ fun AirPodsSettingsScreen(
                             )
                         }
                     }
-                }
+                }       
+                
+            }
+            OutlinedButton(
+                onClick = navigateToFindMy,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 84.dp)
+            ) {
+                Text(
+                    "Find My",
+                    style = MaterialTheme.typography.labelMedium
+                )
             }
         }
     }
@@ -964,6 +988,7 @@ fun AirPodsSettingsScreenPreviewApple() {
                 setControlCommandInt = { _, _ -> },
                 setControlCommandBoolean = { _, _ -> },
                 setControlCommandByte = { _, _ -> },
+                navigateToFindMy = {},
                 setATTCharacteristicValue = { _, _ -> },
 
                 onAutomaticEarDetectionChanged = {},
@@ -1020,6 +1045,7 @@ fun AirPodsSettingsScreenPreviewMaterial() {
                 disconnect = {},
 
                 navigateToRename = {},
+                navigateToFindMy = {},
                 navigateToHearingProtection = {},
                 navigateToHearingAid = {},
                 navigateToLeftLongPress = {},
